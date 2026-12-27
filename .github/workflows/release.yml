@@ -79,7 +79,11 @@ jobs:
       # SHA256SUMS.txt and notes, then two launches from the extracted ZIP: the self-test and the interface.
       - name: Build, check and launch the deliverables
         shell: pwsh
-        run: ./scripts/build_windows.ps1 -Tag "$env:TAG"
+        # The venv comes from the tested Python: without it the script would take the newest one the runner has (py -3).
+        run: |
+          python -m venv .venv
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          ./scripts/build_windows.ps1 -Tag "$env:TAG"
       - name: Verify SHA256SUMS.txt
         run: python packaging/reefkit_release.py verify --dir release
       # The installer as a user gets it: silent install in a folder with a space and an accent,
