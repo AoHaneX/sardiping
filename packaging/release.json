@@ -1,0 +1,32 @@
+{
+  "convention": 1,
+  "id": "sardiping",
+  "appName": "SardiPing",
+  "displayName": "SardiPing",
+  "repository": "AoHaneX/sardiping",
+  "executable": "SardiPing.exe",
+  "installer": true,
+  "versionSources": [
+    {
+      "file": "src/sardiping/__init__.py",
+      "pattern": "^__version__ = \"([^\"]+)\""
+    }
+  ],
+  "changelog": "CHANGELOG.md",
+  "userData": [
+    {
+      "path": "%LOCALAPPDATA%\\BlueShrimp\\SardiPing",
+      "content": "Historique des mesures (30 jours par défaut), pannes, préférences et disposition des modules"
+    },
+    {
+      "path": "HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Run (valeur SardiPing)",
+      "content": "Lancement au démarrage, seulement s'il est activé ; retiré par la désinstallation"
+    }
+  ],
+  "notes": [
+    "Aucune télémétrie, aucun compte. SardiPing n'écrit à l'extérieur que pour mesurer : requêtes ICMP vers 1.1.1.1, 8.8.8.8 et 9.9.9.9, requête DNS et requête HTTPS vers cp.cloudflare.com, puis, quand vous lancez un test de débit, le serveur de Cloudflare (speed.cloudflare.com) ou celui que vous avez ajouté.",
+    "Le test de débit utilise par défaut le serveur public de Cloudflare, qui voit l'adresse IP du test ; vous pouvez ajouter le vôtre (protocole LibreSpeed) dans Paramètres → Tests de débit. Aucun résultat n'est envoyé.",
+    "Le test de téléchargement réel consomme des données : il affiche le volume avant de démarrer et respecte un plafond par test et par jour.",
+    "Avec ReefKit Tools, un assistant peut interroger SardiPing ; Paramètres → Assistants IA permet de l'interdire. Le connecteur ReefKit Tools n'est pas encore livré."
+  ]
+}

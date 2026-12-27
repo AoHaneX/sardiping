@@ -1,0 +1,60 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sardiping"
+dynamic = ["version"]
+description = "Local-first Internet connection monitor, speed tests and network diagnostics for Windows (ReefKit suite)"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT AND LicenseRef-SardiPing-Assets AND OFL-1.1"
+license-files = ["LICENSE", "src/sardiping/assets/licenses/*.txt"]
+# psutil: interface list and byte counters. httpx: HTTPS checks, speed tests and the real download test.
+# ICMP goes through the Windows IP Helper API (ctypes), no pywin32, no QtNetwork beyond local sockets.
+dependencies = ["PySide6-Essentials>=6.8,<7", "psutil>=6,<8", "httpx>=0.27,<1"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<10", "ruff>=0.14,<1", "mypy>=1.13"]
+audit = ["bandit>=1.9,<2", "pip-audit>=2.10,<3"]
+build = ["pyinstaller>=6.11,<7", "Pillow>=11,<14", "packaging>=24"]
+
+[project.gui-scripts]
+sardiping = "sardiping.__main__:main"
+
+[tool.setuptools.dynamic]
+version = { attr = "sardiping.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+sardiping = ["assets/**/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+markers = ["windows_real: needs a real Windows network stack (ICMP, adapters); run with -m windows_real"]
+addopts = "-m 'not windows_real'"
+
+[tool.ruff]
+target-version = "py311"
+line-length = 120
+extend-exclude = ["build", "dist", "release"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "B", "UP"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["E402"]
+
+[tool.mypy]
+python_version = "3.11"
+files = ["src/sardiping"]
+warn_unused_ignores = true
+check_untyped_defs = true
+disallow_untyped_defs = true
+
+[[tool.mypy.overrides]]
+module = ["psutil"]
+ignore_missing_imports = true

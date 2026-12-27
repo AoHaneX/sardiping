@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+.env
+
+# Windows / outils
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
+
+# Builds
+build/
+dist/
+release/
+*.invalid.json
+
+# Local
+# Raccourci de lancement personnel, jamais publié (l'installeur le remplace)
+Lancer-SardiPing.bat

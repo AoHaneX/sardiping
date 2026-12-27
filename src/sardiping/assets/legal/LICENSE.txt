@@ -1,0 +1,43 @@
+MIT License
+
+Copyright (c) 2026 SardiPing contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+-------------------------------------------------------------------------------
+
+Artwork: all rights reserved
+
+The MIT License above covers the source code of SardiPing only. It does not
+cover the illustrations, mascots, logos and icons created for ReefKit, namely
+the files in src/sardiping/assets/branding/, src/sardiping/assets/backgrounds/
+and the ReefKit icons in src/sardiping/assets/icons/.
+
+All rights to these files are reserved by the author of ReefKit. Their presence
+in this repository or in a distributed build of the application grants no
+permission to reuse, modify or redistribute them, separately or in another
+project. Any such use requires prior written permission.
+
+The SardiPing logo and mascot (src/sardiping/assets/branding/) were supplied
+by the author of ReefKit; the icons in that folder are derived from them by
+scripts/make_icons.py. They are covered by the same reservation.
+
+The Chakra Petch font (src/sardiping/assets/fonts/) is distributed under the
+SIL Open Font License 1.1, whose text is in
+src/sardiping/assets/licenses/chakra-petch-OFL.txt.
